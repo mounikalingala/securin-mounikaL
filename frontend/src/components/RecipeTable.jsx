@@ -34,6 +34,7 @@ function Stars({ value }) {
 
 export default function RecipeTable() {
     const [data, setData] = useState([]);
+    // const [recipes, setRecipes] = useState([]);
     const [page, setPage] = useState(1);
     const [limit, setLimit] = useState(defaultPageSize);
     const [total, setTotal] = useState(0);
@@ -68,6 +69,13 @@ export default function RecipeTable() {
             setLoading(false);
         }
     }, [page, limit]);
+
+    // useEffect(() => {
+    //     fetch("http://localhost:5000/api/recipes")
+    //         .then((res) => res.json())
+    //         .then((data) => setRecipes(console.log(data[0])))
+    //         .catch((err) => console.error("Error fetching recipes:", err));
+    // }, []);
 
     useEffect(() => {
         // if any filter active, we keep page at 1 and call search instead
@@ -152,12 +160,18 @@ export default function RecipeTable() {
         }
     };
 
+    if (!data.length) {
+        return <p className="p-4">No recipes found.</p>;
+    }
+
+    console.log(data[0])
+
     return (
-        <div className="bg-white rounded shadow p-4">
+        <div className="bg-amber-50/40 rounded shadow p-4 border-1 border-amber-900/20">
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center space-x-3">
-                    <div>
-                        <label className="block text-xs text-gray-500">Results per page</label>
+                    <div className='flex gap-4'>
+                        <label className="block text-sm mt-1 text-gray-500">Results per page</label>
                         <select
                             value={limit}
                             onChange={(e) => { setLimit(parseInt(e.target.value)); setPage(1); }}
@@ -172,7 +186,7 @@ export default function RecipeTable() {
                     <div>
                         <button
                             onClick={onClearFilters}
-                            className="bg-gray-100 px-3 py-1 rounded text-sm"
+                            className="bg-amber-900 text-amber-100 px-3 py-1 rounded text-sm"
                         >
                             Clear filters
                         </button>
@@ -269,13 +283,13 @@ export default function RecipeTable() {
             </div>
 
             <div className="flex justify-end mb-3">
-                <button onClick={onFilterApply} className="bg-indigo-600 text-white px-3 py-1 rounded">Apply filters</button>
+                <button onClick={onFilterApply} className="bg-amber-900 text-amber-100 px-3 py-1 rounded">Apply filters</button>
             </div>
 
             <div className="overflow-x-auto">
                 <table className="w-full table-auto border-collapse">
                     <thead>
-                        <tr className="text-left text-sm text-gray-600 border-b">
+                        <tr className="text-left text-sm text-amber-900 border-b">
                             <th className="p-2">Title</th>
                             <th className="p-2 w-40">Cuisine</th>
                             <th className="p-2 w-32">Rating</th>
@@ -290,7 +304,7 @@ export default function RecipeTable() {
                         ) : data.map((r) => (
                             <tr
                                 key={r._id || r.id || r.title}
-                                className="cursor-pointer hover:bg-gray-50 border-b"
+                                className="cursor-pointer hover:bg-amber-100/10 border-b"
                                 onClick={() => setSelected(r)}
                             >
                                 <td className="p-3 align-top">
@@ -317,15 +331,15 @@ export default function RecipeTable() {
                     <button
                         onClick={() => gotoPage(1)}
                         disabled={page === 1}
-                        className={`px-3 py-1 rounded ${page === 1 ? 'bg-gray-100 text-gray-400' : 'bg-white border'}`}
+                        className={`px-3 py-1 rounded ${page === 1 ? 'bg-gray-50/70 text-gray-400 border border-gray-200' : 'bg-transparant border-1 border-amber-900/30 hover:border-amber-900 cursor-pointer text-amber-900'}`}
                     >First</button>
                     <button
                         onClick={() => gotoPage(Math.max(1, page - 1))}
                         disabled={page === 1}
-                        className={`px-3 py-1 rounded ${page === 1 ? 'bg-gray-100 text-gray-400' : 'bg-white border'}`}
+                        className={`px-3 py-1 rounded ${page === 1 ? 'bg-gray-100/70 text-gray-400 border border-gray-200' : "bg-transparant border-1 border-amber-900/30 hover:border-amber-900 cursor-pointer text-amber-900"}`}
                     >Prev</button>
 
-                    <div className="px-3 py-1 border rounded bg-white">
+                    <div className="px-3 py-1 rounded bg-transparant border-1 border-amber-900 text-amber-900 font-semibold">
                         Go to
                         <input
                             type="number"
@@ -333,25 +347,27 @@ export default function RecipeTable() {
                             max={totalPages}
                             value={page}
                             onChange={(e) => gotoPage(Math.min(Math.max(1, Number(e.target.value || 1)), totalPages))}
-                            className="ml-2 w-16 px-1 border rounded"
+                            className="ml-2 w-16 px-1 border rounded text-center outline-0"
                         />
                     </div>
 
                     <button
                         onClick={() => gotoPage(Math.min(totalPages, page + 1))}
                         disabled={page === totalPages}
-                        className={`px-3 py-1 rounded ${page === totalPages ? 'bg-gray-100 text-gray-400' : 'bg-white border'}`}
+                        className={`px-3 py-1 rounded ${page === totalPages ? 'bg-gray-50/70 text-gray-400 border border-gray-200' : 'bg-transparant border-1 border-amber-900/30 hover:border-amber-900 cursor-pointer text-amber-900'}`}
                     >Next</button>
                     <button
                         onClick={() => gotoPage(totalPages)}
                         disabled={page === totalPages}
-                        className={`px-3 py-1 rounded ${page === totalPages ? 'bg-gray-100 text-gray-400' : 'bg-white border'}`}
+                        className={`px-3 py-1 rounded ${page === totalPages ? 'bg-gray-50/70 text-gray-400 border border-gray-200' : 'bg-transparant border-1 border-amber-900/30 hover:border-amber-900 cursor-pointer text-amber-900'}`}
                     >Last</button>
                 </div>
             </div>
 
             {/* Drawer */}
             <RecipeDrawer recipe={selected} onClose={() => setSelected(null)} />
+
+
         </div>
     );
 }

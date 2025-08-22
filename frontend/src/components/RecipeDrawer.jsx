@@ -12,28 +12,28 @@ export default function RecipeDrawer({ recipe, onClose }) {
     if (!recipe) return null;
 
     // helper to parse calories (string "389 kcal" -> 389)
-    const parseCalories = (s) => {
-        if (!s) return null;
-        const m = s.toString().match(/(\d+)/);
-        return m ? Number(m[1]) : null;
-    };
+    // const parseCalories = (s) => {
+    //     if (!s) return null;
+    //     const m = s.toString().match(/(\d+)/);
+    //     return m ? Number(m[1]) : null;
+    // };
 
     const nutrients = recipe.nutrients || {};
 
     return (
-        <div className="fixed inset-0 z-40">
+        <div className="fixed inset-0 z-40 ">
             {/* backdrop */}
             <div className="absolute inset-0 bg-black/40" onClick={onClose} />
 
             {/* drawer panel */}
-            <div className="absolute right-0 top-0 bottom-0 w-full md:w-2/5 bg-white shadow-xl overflow-auto p-5">
+            <div className="absolute right-0 top-0 bottom-0 w-full md:w-2/5 bg-amber-100 shadow-xl overflow-auto p-5">
                 <div className="flex items-start justify-between">
                     <div>
-                        <h2 className="text-xl font-semibold">{recipe.title}</h2>
+                        <h2 className="text-xl text-amber-900 font-semibold">{recipe.title}</h2>
                         <div className="text-sm text-gray-500">{recipe.cuisine}</div>
                     </div>
                     <div>
-                        <button onClick={onClose} className="text-gray-500 hover:text-gray-800">Close</button>
+                        <button onClick={onClose} className="text-gray-500 hover:text-gray-800 cursor-pointer">Close</button>
                     </div>
                 </div>
 
@@ -52,7 +52,7 @@ export default function RecipeDrawer({ recipe, onClose }) {
 
                             <div className="text-sm">
                                 <button
-                                    className="text-indigo-600 text-sm"
+                                    className="text-amber-700 text-sm"
                                     onClick={() => setExpanded(!expanded)}
                                 >
                                     {expanded ? 'Hide details' : 'Show details'}
@@ -79,7 +79,7 @@ export default function RecipeDrawer({ recipe, onClose }) {
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="text-left text-xs text-gray-500 border-b">
+                                    <tr className="text-left text-xs text-amber-900 border-b">
                                         <th className="p-2">Calories</th>
                                         <th className="p-2">Carbs</th>
                                         <th className="p-2">Cholesterol</th>
@@ -88,7 +88,7 @@ export default function RecipeDrawer({ recipe, onClose }) {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr className="align-top">
+                                    <tr className="align-top text-gray-600">
                                         <td className="p-2">{nutrients.calories || '—'}</td>
                                         <td className="p-2">{nutrients.carbohydrateContent || '—'}</td>
                                         <td className="p-2">{nutrients.cholesterolContent || '—'}</td>
@@ -101,7 +101,7 @@ export default function RecipeDrawer({ recipe, onClose }) {
                             {/* extra row for the other nutrients */}
                             <table className="w-full text-sm mt-3">
                                 <thead>
-                                    <tr className="text-left text-xs text-gray-500 border-b">
+                                    <tr className="text-left text-xs text-amber-900 border-b">
                                         <th className="p-2">Saturated Fat</th>
                                         <th className="p-2">Sodium</th>
                                         <th className="p-2">Sugar</th>
@@ -110,7 +110,7 @@ export default function RecipeDrawer({ recipe, onClose }) {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
+                                    <tr className='text-gray-600'>
                                         <td className="p-2">{nutrients.saturatedFatContent || '—'}</td>
                                         <td className="p-2">{nutrients.sodiumContent || '—'}</td>
                                         <td className="p-2">{nutrients.sugarContent || '—'}</td>
@@ -123,7 +123,7 @@ export default function RecipeDrawer({ recipe, onClose }) {
                     </div>
 
                     <div className="text-right">
-                        <button className="bg-gray-100 px-3 py-1 rounded mr-2" onClick={onClose}>Close</button>
+                        <button className="bg-amber-200/50 hover:bg-amber-200/40 text-gray-600 hover:text-gray-500 px-3 py-1 rounded mr-2 cursor-pointer" onClick={onClose}>Close</button>
                     </div>
                 </div>
             </div>
